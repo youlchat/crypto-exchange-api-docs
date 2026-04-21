@@ -1,0 +1,53 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+### 查詢 Ins level的速率限制上限和使用量 ​
+
+> API 限速：每秒 50 次請求
+
+信息
+
+- 查詢 Ins 等級的速率限制上限和使用量
+- 僅允許透過main UID或來自sub-INS的子帳戶 UID 的API key進行查詢
+- 目前已刪除的子帳戶仍會占用限速額度，我們正在優化中。
+
+### HTTP 請求 ​
+
+GET /v5/apilimit/query-cap   Copy
+### 請求參數 ​
+
+無
+
+### 響應參數 ​
+
+| 參數 | 類型 | 說明 |
+| --- | --- | --- |
+| list | array | Object |
+| > bizType | string | 業務類型 |
+| > totalRate | integer | 所有子帳號與主帳號的 API 速率限制總使用量 |
+| > insCap | integer | 基於 Ins 等級的每秒 API 限速 |
+| > uidCap | integer | 基於 UID 等級的每秒 API 限速 |
+
+### 請求範例 ​
+
+```codeBlockLines_e6Vv
+GET /v5/apilimit/query-cap HTTP/1.1Host: api.bybit.comX-BAPI-SIGN: XXXXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1728460942776X-BAPI-RECV-WINDOW: 5000Content-Type: application/jsonContent-Length: 2
+```
+
+ 
+
+### 響應範例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "success",    "result": {        "list": [            {                "insCap": "30000",                "uidCap": "600",                "totalRate": "29882",                "bizType": "SPOT"            },            {                "insCap": "30000",                "uidCap": "600",                "totalRate": "29882",                "bizType": "OPTIONS"            },            {                "insCap": "40000",                "uidCap": "800",                "totalRate": "39932",                "bizType": "DERIVATIVES"            }        ]    },    "retExtInfo": {},    "time": 1758857589872}
+```
+
+ 
+
+- 查詢 Ins level的速率限制上限和使用量
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求範例
+- 響應範例

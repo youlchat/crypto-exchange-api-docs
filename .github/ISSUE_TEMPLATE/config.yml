@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/yourusername/crypto-exchange-api-docs/discussions
+    about: 请在这里提问和讨论
+  - name: Documentation
+    url: https://github.com/yourusername/crypto-exchange-api-docs#readme
+    about: 查看项目文档

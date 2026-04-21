@@ -1,0 +1,58 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+該接口主要用于在提現時需要填寫接收方交易所信息，該 API 會根據用戶 UID 區分出用戶屬於哪個合規區以及對應的交易所列表。
+
+### HTTP 請求 ​
+
+GET /v5/asset/withdraw/vasp/list   Copy
+### 請求參數 ​
+
+無
+
+### 響應參數 ​
+
+| 參數 | 類型 | 說明 |
+| --- | --- | --- |
+| vasp | array | 交易所實體信息 |
+| > vaspEntityId | string | 接收方平台id. 當提現至交易所或者不在該列表內的平台時, 請使用vaspEntityId="others" |
+| > vaspName | string | 接收方平台名稱 |
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- Node.js
+
+```codeBlockLines_e6Vv
+GET /v5/asset/withdraw/vasp/list HTTP/1.1Host: api-testnet.bybit.comX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1715067106163X-BAPI-RECV-WINDOW: 5000X-BAPI-SIGN: XXXXXX
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+```codeBlockLines_e6Vv
+const { RestClientV5 } = require('bybit-api');const client = new RestClientV5({  testnet: true,  key: 'xxxxxxxxxxxxxxxxxx',  secret: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',});client  .getExchangeEntities()  .then((response) => {    console.log(response);  })  .catch((error) => {    console.error(error);  });
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "success",    "result": {        "vasp": [            {                "vaspEntityId": "basic-finance",                "vaspName": "Basic-finance"            },            {                "vaspEntityId": "beeblock",                "vaspName": "Beeblock"            },            {                "vaspEntityId": "bithumb",                "vaspName": "bithumb"            },            {                "vaspEntityId": "cardo",                "vaspName": "cardo"            },            {                "vaspEntityId": "codevasp",                "vaspName": "codevasp"            },            {                "vaspEntityId": "codexchange-kor",                "vaspName": "CODExchange-kor"            },            {                "vaspEntityId": "coinone",                "vaspName": "coinone"            },            {                "vaspEntityId": "dummy",                "vaspName": "Dummy"            },            {                "vaspEntityId": "flata-exchange",                "vaspName": "flataexchange"            },            {                "vaspEntityId": "fobl",                "vaspName": "Foblgate"            },            {                "vaspEntityId": "hanbitco",                "vaspName": "hanbitco"            },            {                "vaspEntityId": "hexlant",                "vaspName": "hexlant"            },            {                "vaspEntityId": "inex",                "vaspName": "INEX"            },            {                "vaspEntityId": "infiniteblock-corp",                "vaspName": "InfiniteBlock Corp"            },            {                "vaspEntityId": "kdac",                "vaspName": "kdac"            },            {                "vaspEntityId": "korbit",                "vaspName": "korbit"            },            {                "vaspEntityId": "paycoin",                "vaspName": "Paycoin"            },            {                "vaspEntityId": "qbit",                "vaspName": "Qbit"            },            {                "vaspEntityId": "tennten",                "vaspName": "TENNTEN"            },            {                "vaspEntityId": "others",                "vaspName": "Others (including Upbit)"            }        ]    },    "retExtInfo": {},    "time": 1715067106537}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例

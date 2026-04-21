@@ -1,0 +1,71 @@
+[Skip to main content](#__docusaurus_skipToContent_fallback)
+
+# Simultaneous Stop-profit and stop-loss plan orders
+
+Speed limit is 10 times/s (UID)
+
+### Description ​
+
+Place a stop-profit and stop-loss plan order
+
+### HTTP Request ​
+
+- POST /api/v2/mix/order/place-pos-tpsl
+
+Request Example
+
+```codeBlockLines_M058
+curl -X POST "https://api.bitget.com/api/v2/mix/order/place-pos-tpsl" \   -H "ACCESS-KEY:*******" \   -H "ACCESS-SIGN:*" \   -H "ACCESS-PASSPHRASE:*" \   -H "ACCESS-TIMESTAMP:1659076670000" \   -H "locale:en-US" \   -H "Content-Type: application/json" \   -d '{        "marginCoin": "USDT",        "productType": "usdt-futures",        "symbol": "BTCUSDT",        "stopSurplusTriggerPrice": "69000",        "stopSurplusTriggerType": "mark_price",        "stopSurplusExecutePrice": "69001",        "stopLossTriggerPrice": "55001",        "stopLossTriggerType": "mark_price",        "stopLossExecutePrice": "55000",        "holdSide": "long"}'
+```
+
+ 
+
+### Request Parameters ​
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| marginCoin | String | Yes | Margin currency |
+| productType | String | Yes | Product type  USDT-FUTURES USDT-M Futures  COIN-FUTURES Coin-M Futures  USDC-FUTURES USDC-M Futures |
+| symbol | String | Yes | Trading pair, e.g. ETHUSDT |
+| stopSurplusTriggerPrice | String | No | Take Profit Trigger price |
+| stopSurplusSize | String | No | Order quantity(base coin)，if filled it's profit_plan，if not filled，it's pos_profit |
+| stopSurplusTriggerType | String | No | Take Profit Trigger type  fill_price: market price;  mark_price: mark price |
+| stopSurplusExecutePrice | String | No | Take Profit Execution price  If it is 0 or not filled in, it means market price execution.If it is greater than 0, it means limit price execution. |
+| stopLossTriggerPrice | String | No | Stop Loss Trigger price |
+| stopLossSize | String | No | Order quantity(base coin)，if filled it's loss_plan，if not filled，it's pos_loss |
+| stopLossTriggerType | String | No | Stop Loss Trigger type  fill_price: market price;  mark_price: mark price |
+| stopLossExecutePrice | String | No | Stop Loss Execution price  If it is 0 or not filled in, it means market price execution.If it is greater than 0, it means limit price execution. |
+| holdSide | String | Yes | Two-way position:(long: long position, short: short position)  one-way position: (buy: long position, sell: short position) |
+| stpMode | String | No | STP Mode, default none  none not setting STP  cancel_taker cancel taker order  cancel_maker cancel maker order  cancel_both cancel both of taker and maker orders |
+| stopSurplusClientOid | String | No | Take-profit order custom order ID |
+| stopLossClientOid | String | No | Stop-loss order custom order ID |
+
+Response Example
+
+```codeBlockLines_M058
+{  "code": "00000",  "data": [    {      "orderId": "xxxxxxxx",      "stopSurplusClientOid": "xxxxxxxx",      "stopLossClientOid": "xxxxxxxx"    },    {      "orderId": "xxxxxxxx",      "stopSurplusClientOid": "xxxxxxxx",      "stopLossClientOid": "xxxxxxxx"    }  ],  "msg": "success",  "requestTime": 1627293504612}
+```
+
+ 
+
+### Response Parameters ​
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| orderId | String | Trigger order ID |
+| stopSurplusClientOid | String | Take-profit order custom order ID |
+| stopLossClientOid | String | Stop-loss order custom order ID |
+
+### How was your Reading Experience with us?
+
+★
+
+★
+
+★
+
+★
+
+★
+
+Feedback

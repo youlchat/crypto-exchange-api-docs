@@ -1,0 +1,88 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+提示
+
+- 母子帳號的api key都支持調用
+- 母帳號的api key需擁有"母子帳戶劃轉"(SubMemberTransfer)權限
+- 子帳號的api key需擁有"母子帳戶劃轉"(SubMemberTransferList)權限
+
+信息
+
+- 如果startTime 和 endTime都沒有傳, API僅返回過去7天的數據.
+- 如果僅傳startTime, API按照 startTime 到 startTime + 7天 來返回數據.
+- 如果僅傳endTime, API按照 endTime - 7天 到 endTime 來返回數據.
+- 如果都傳, 最大間隔允許7天(endTime - startTime ≤ 7 天).
+
+### HTTP 請求 ​
+
+GET /v5/asset/transfer/query-universal-transfer-list   Copy
+### 請求參數 ​
+
+| 參數 | 是否必需 | 類型 | 說明 |
+| --- | --- | --- | --- |
+| transferId | false | string | UUID. 使用創建萬能劃轉時的UUID |
+| coin | false | string | 幣種 |
+| status | false | string | 劃轉狀態. SUCCESS , FAILED , PENDING |
+| startTime | false | integer | 開始時間戳 (毫秒) 注意: 實際查詢時是秒級維度生效 |
+| endTime | false | integer | 結束時間戳 (毫秒) 注意: 實際查詢時是秒級維度生效 |
+| limit | false | integer | 每頁數量限制. [ 1 , 50 ] . 默認: 20 |
+| cursor | false | string | 游標，用於翻頁 |
+
+### 響應參數 ​
+
+| 參數 | 類型 | 說明 |
+| --- | --- | --- |
+| list | array | Object |
+| > transferId | string | 劃轉Id |
+| > coin | string | 劃轉幣種 |
+| > amount | string | 劃轉金額 |
+| > fromMemberId | string | 劃出UID |
+| > toMemberId | string | 劃入UID |
+| > fromAccountType | string | 劃出賬戶類型 |
+| > toAccountType | string | 劃入賬戶類型 |
+| > timestamp | string | 劃轉創建時間戳 (毫秒) |
+| > status | string | 劃轉狀態 |
+| nextPageCursor | string | 游標，用於翻頁 |
+
+[運行實例 >>](/docs/zh-TW/api-explorer/v5/asset/unitransfer-list)
+---
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- Node.js
+
+```codeBlockLines_e6Vv
+GET /v5/asset/transfer/query-universal-transfer-list?limit=1&cursor=eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9 HTTP/1.1Host: api-testnet.bybit.comX-BAPI-SIGN-TYPE: 2X-BAPI-SIGN: XXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1672190762800X-BAPI-RECV-WINDOW: 5000
+```
+
+ 
+
+```codeBlockLines_e6Vv
+from pybit.unified_trading import HTTPsession = HTTP(    testnet=True,    api_key="xxxxxxxxxxxxxxxxxx",    api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",)print(session.get_universal_transfer_records(    limit=1,    cursor="eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9",))
+```
+
+ 
+
+```codeBlockLines_e6Vv
+const { RestClientV5 } = require('bybit-api');const client = new RestClientV5({  testnet: true,  key: 'xxxxxxxxxxxxxxxxxx',  secret: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',});client  .getUniversalTransferRecords({    limit: 1,    cursor: 'eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9',  })  .then((response) => {    console.log(response);  })  .catch((error) => {    console.error(error);  });
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "success",    "result": {        "list": [            {                "transferId": "universalTransfer_4c3cfe2f-85cb-11ed-ac09-9e37823c81cd_533285",                "coin": "USDC",                "amount": "1000",                "timestamp": "1672134373000",                "status": "SUCCESS",                "fromAccountType": "UNIFIED",                "toAccountType": "UNIFIED",                "fromMemberId": "533285",                "toMemberId": "592324"            }        ],        "nextPageCursor": "eyJtaW5JRCI6MTc4OTYwNSwibWF4SUQiOjE3ODk2MDV9"    },    "retExtInfo": {},    "time": 1672190763079}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例

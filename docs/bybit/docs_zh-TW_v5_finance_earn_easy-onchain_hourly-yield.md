@@ -1,0 +1,74 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+信息
+
+API key需要"理財""權限
+
+### HTTP 請求 ​
+
+GET /v5/earn/hourly-yield   Copy
+### 請求參數 ​
+
+| 參數名稱 | 必填 | 類型 | 說明 |
+| --- | --- | --- | --- |
+| category | true | string | FlexibleSaving |
+| productId | false | string | 產品 ID |
+| startTime | false | integer | 開始時間戳 (ms)。 1. 如果未提供 startTime 和 endTime，默認返回最近 7 天的數據。 2. 如果提供了 startTime 和 endTime，則結束時間與開始時間的差值必須小於或等於 7 天。 |
+| endTime | false | integer | 結束時間戳 (ms) |
+| limit | false | integer | 每頁數據大小限制。範圍： [1, 100] 。默認值：50 |
+| cursor | false | string | 游標，使用返回的 nextPageCursor 查詢下一頁的數據。 |
+
+### 響應參數 ​
+
+| 參數名稱 | 類型 | 說明 |
+| --- | --- | --- |
+| nextPageCursor | string | 游標，用於翻頁 |
+| list | array |  |
+| > productId | string | 產品 ID |
+| > coin | string | 幣種名稱："BTC", "ETH" |
+| > id | string | 唯一鍵（僅在同一用戶下保證唯一） |
+| > amount | string | 收益金額 |
+| >effectiveStakingAmount | string | 有效持倉金額，例如：1000.00 |
+| > status | string | 訂單狀態： Pending ， Success ， Fail |
+| > hourlyDate | string | 每小時收益時間 (ms)，例如：1755478800000 |
+| > createdAt | string | 訂單創建時間 (ms)，例如：1684738540561 |
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- Node.js
+
+```codeBlockLines_e6Vv
+GET /v5/earn/hourly-yield?category=FlexibleSaving HTTP/1.1Host: api-testnet.bybit.comX-BAPI-SIGN: XXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1739937044221X-BAPI-RECV-WINDOW: 5000Content-Type: application/json
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "",    "result": {        "list": [            {                "productId": "428",                "coin": "USDT",                "amount": "0.060810502283105022",                "effectiveStakingAmount": "1000",                "hourlyDate": "1759989600000",                "status": "Success",                "createdAt": "1759989603000"            }        ],        "nextPageCursor": ""    },    "retExtInfo": {},    "time": 1759993045287}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例

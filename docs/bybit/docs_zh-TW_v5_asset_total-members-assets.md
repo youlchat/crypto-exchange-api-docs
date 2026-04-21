@@ -1,0 +1,72 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+查詢所有成員帳戶（母帳戶及子帳戶）的總資產，支持指定幣種計價。
+
+### HTTP 請求 ​
+
+GET /v5/asset/total-members-assets   Copy
+### 請求參數 ​
+
+| 參數 | 是否必需 | 類型 | 說明 |
+| --- | --- | --- | --- |
+| coin | false | string | 幣種，如 BTC 、 USDT 。不傳時默認為 BTC 。指定後總資產以該幣種計價 |
+
+### 響應參數 ​
+
+| 參數 | 類型 | 說明 |
+| --- | --- | --- |
+| total | string | 總資產價值 |
+| quoteTotal | string | 計價後總資產價值 |
+| stat | integer | 請求下游接口是否存在異常。 0 : 正常，非零: 存在異常 |
+| list | array < object > | 帳戶資產列表 |
+| > uid | long | 用戶ID |
+| > isM | boolean | 是否為母帳戶。僅當帳戶為 母帳戶 時返回 |
+| > type | integer | 子帳戶類型。僅當帳戶為 子帳戶 時返回。 1 : 普通子帳戶， 2 : MT4 子帳戶， 3 : 交易機器人子帳戶， 4 : 跟單交易員子帳戶， 5 : 跟單用戶子帳戶， 6 : 托管子帳戶， 7 : 資金托管子帳戶， 8 : 模擬盤子帳戶， 9 : Copy Pro 子帳戶， 10 : MT5 跟單子帳戶， 11 : 理財 Vendor 子帳戶， 12 : 理財基金子帳戶 |
+| > stat | integer | 請求下游接口是否存在異常。 0 : 正常，非零: 存在異常 |
+| > origb | string | USD 計價的原始餘額 |
+| > quoteb | string | 請求入參指定幣種計價的餘額 |
+| > items | array < object > | 子帳戶類型明細 |
+| >> type | string | 帳戶類型，如 ACCOUNT_TYPE_FUND 、 ACCOUNT_TYPE_UNIFIED |
+| >> origb | string | USD 計價的原始餘額 |
+| >> quoteb | string | 請求入參指定幣種計價的餘額 |
+| >> stat | integer | 請求下游接口是否存在異常。 0 : 正常，非零: 存在異常 |
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- Node.js
+
+```codeBlockLines_e6Vv
+GET /v5/asset/total-members-assets?coin=BTC HTTP/1.1Host: api.bybit.comX-BAPI-SIGN: XXXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1773230920000X-BAPI-RECV-WINDOW: 5000
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "Success",    "result": {        "total": "7369376.9136310276027477088095516543224115696",        "stat": 0,        "quoteTotal": "126.18796084984636306",        "list": [            {                "origb": "7252396.5385745423203887154762334543224115696",                "uid": 1001796602,                "isM": true,                "stat": 0,                "items": [                    {                        "origb": "7180203.788461284230524983",                        "stat": 0,                        "type": "ACCOUNT_TYPE_FUND",                        "quoteb": "122.948695007898702577"                    },                    {                        "origb": "17.467024256661260423",                        "stat": 0,                        "type": "ACCOUNT_TYPE_UNIFIED",                        "quoteb": "0.000299092881107213"                    },                    {                        "origb": "17920.161",                        "stat": 0,                        "type": "ACCOUNT_TYPE_CONTRACT",                        "quoteb": "0.306782556651556862"                    }                ]            }        ]    },    "retExtInfo": {},    "time": 1773230927614}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例

@@ -1,0 +1,1 @@
+![LCP_hide_placeholder](https://www.okx.com/cdn/assets/imgs/228/56E6AB987267126B.png)

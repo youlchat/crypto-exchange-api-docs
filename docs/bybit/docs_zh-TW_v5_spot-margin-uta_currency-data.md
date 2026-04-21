@@ -1,0 +1,72 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+信息
+
+若借貸開關為關閉狀態（ false ），相關配置字段將返回 "" 。
+
+### HTTP 請求 ​
+
+GET /v5/spot-margin-trade/currency-data   Copy
+### 請求參數 ​
+
+| 參數 | 是否必需 | 類型 | 說明 |
+| --- | --- | --- | --- |
+| currency | false | string | 幣種名稱，僅限大寫 |
+
+### 響應參數 ​
+
+| 參數 | 類型 | 說明 |
+| --- | --- | --- |
+| list | array | Object |
+| > currency | string | 幣種名稱 |
+| > flexibleManualBorrowable | boolean | 是否開啟活期借幣。 true ：開啟， false ：關閉 |
+| > minFlexibleManualBorrowQty | string | 活期最小借幣數量 |
+| > flexibleManualBorrowAccuracy | string | 活期借幣精度 |
+| > fixedManualBorrowable | boolean | 是否開啟定期借幣。 true ：開啟， false ：關閉 |
+| > minFixedManualBorrowQty | string | 定期最小借幣數量 |
+| > fixedManualBorrowAccuracy | string | 定期借幣精度 |
+| > fixedInterestRateAccuracy | string | 定期借幣利率精度 |
+| > minFixedInterestRate | string | 最小借幣利率，例如： 0.01 |
+| > maxFixedInterestRate | string | 最大借幣利率，例如： 0.8 |
+
+---
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- Node.js
+
+```codeBlockLines_e6Vv
+GET /v5/spot-margin-trade/currency-data?currency=BTC HTTP/1.1Host: api.bybit.comX-BAPI-SIGN: XXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1773220082000X-BAPI-RECV-WINDOW: 5000
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+```codeBlockLines_e6Vv
+
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "OK",    "result": {        "list": [            {                "currency": "BTC",                "flexibleManualBorrowable": true,                "minFlexibleManualBorrowQty": "0.001",                "flexibleManualBorrowAccuracy": "8",                "fixedManualBorrowable": false,                "minFixedManualBorrowQty": "",                "fixedManualBorrowAccuracy": "",                "fixedInterestRateAccuracy": "",                "minFixedInterestRate": "",                "maxFixedInterestRate": ""            }        ]    },    "retExtInfo": "{}",    "time": 1773220082091}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例

@@ -1,0 +1,102 @@
+[跳至主要内容](#)
+
+本頁導覽
+
+升級引導
+
+通過調用 查詢賬戶配置 接口來確認當前的帳戶型態
+
+- 如果unifiedMarginStatus=5, 則表示帳戶是 統一帳戶2.0 , 您可以調用升級接口升級到 統一帳戶2.0 Pro. 調用 查詢賬戶配置 接口,
+如果unifiedMarginStatus=6, 則表示帳戶已經成功升級至 統一帳戶2.0 Pro.
+- 當用戶為母帳戶時，當前用戶是 VIP 或 PRO 等級的用戶時，允許升級到 UTA PRO.
+- 當用戶為子帳戶時，僅允許母帳戶為 VIP 或 PRO 等級的用戶升級到 UTA PRO.
+
+信息
+
+您現在可以持倉完成升級了，但請注意以下事項：
+
+1. - 升級請避開以下時段:
+
+|  |  |
+| --- | --- |
+| 每個小時 | 當前時間在小時整點的前10分鐘及後5分鐘內 |
+
+1. - 當從統一帳戶2.0升級到 統一帳戶2.0 Pro時, 確保沒有任何掛單
+2. - 帳戶升級過程中，可能會由於帳戶相關資產數據處於處理狀態中導致 查詢/推送 的數據不準確，建議在完成升級後，再查詢和使用。
+
+### HTTP 請求 ​
+
+POST /v5/account/upgrade-to-uta   Copy
+### 請求參數 ​
+
+無
+
+### 響應參數 ​
+
+| Parameter | Type | Comments |
+| --- | --- | --- |
+| unifiedUpdateStatus | string | 用戶賬戶的升級狀態. PROCESS : 處理中, FAIL : 失敗, SUCCESS : 成功 |
+| unifiedUpdateMsg | Object | 若是 PROCESS , SUCCESS ，則返回 null |
+| msg | array | 錯誤原因列表. 只有 FAIL 時，才會有 msg 這個字段 |
+
+[運行實例 >>](/docs/zh-TW/api-explorer/v5/account/upgrade-unified-account)
+---
+
+### 請求示例 ​
+
+- HTTP
+- Python
+- GO
+- Java
+- .Net
+- Node.js
+
+```codeBlockLines_e6Vv
+POST /v5/account/upgrade-to-uta HTTP/1.1Host: api-testnet.bybit.comX-BAPI-SIGN: XXXXXX-BAPI-API-KEY: xxxxxxxxxxxxxxxxxxX-BAPI-TIMESTAMP: 1672125123533X-BAPI-RECV-WINDOW: 5000Content-Type: application/json{}
+```
+
+ 
+
+```codeBlockLines_e6Vv
+from pybit.unified_trading import HTTPsession = HTTP(    testnet=True,    api_key="xxxxxxxxxxxxxxxxxx",    api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",)print(session.upgrade_to_unified_trading_account())
+```
+
+ 
+
+```codeBlockLines_e6Vv
+import (    "context"    "fmt"    bybit "github.com/bybit-exchange/bybit.go.api")client := bybit.NewBybitHttpClient("YOUR_API_KEY", "YOUR_API_SECRET")client.NewUtaBybitServiceNoParams().UpgradeToUTA(context.Background())
+```
+
+ 
+
+```codeBlockLines_e6Vv
+import com.bybit.api.client.config.BybitApiConfig;import com.bybit.api.client.domain.account.request.AccountDataRequest;import com.bybit.api.client.domain.account.AccountType;import com.bybit.api.client.service.BybitApiClientFactory;var client = BybitApiClientFactory.newInstance("YOUR_API_KEY", "YOUR_API_SECRET", BybitApiConfig.TESTNET_DOMAIN).newAccountRestClient();System.out.println(client.upgradeAccountToUTA());
+```
+
+ 
+
+```codeBlockLines_e6Vv
+using bybit.net.api;using bybit.net.api.ApiServiceImp;using bybit.net.api.Models;BybitAccountService accountService = new(apiKey: "xxxxxx", apiSecret: "xxxxx");Console.WriteLine(await accountService.UpgradeAccount());
+```
+
+ 
+
+```codeBlockLines_e6Vv
+const { RestClientV5 } = require('bybit-api');const client = new RestClientV5({    testnet: true,    key: 'xxxxxxxxxxxxxxxxxx',    secret: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',});client    .upgradeToUnifiedAccount()    .then((response) => {        console.log(response);    })    .catch((error) => {        console.error(error);    });
+```
+
+ 
+
+### 響應示例 ​
+
+```codeBlockLines_e6Vv
+{    "retCode": 0,    "retMsg": "",    "result": {        "unifiedUpdateStatus": "FAIL",        "unifiedUpdateMsg": {            "msg": [                "Update account failed. You have outstanding liabilities in your Spot account.",                "Update account failed. Please close the usdc perpetual positions in USDC Account.",                "unable to upgrade, please cancel the usdt perpetual open orders in USDT account.",                "unable to upgrade, please close the usdt perpetual positions in USDT account."            ]        }    },    "retExtInfo": {},    "time": 1672125124195}
+```
+
+ 
+
+- HTTP 請求
+- 請求參數
+- 響應參數
+- 請求示例
+- 響應示例
